@@ -1,0 +1,509 @@
+
+import { useState } from "react";
+import {
+  ShieldCheck, Menu, X, Search, Globe, ChevronDown,
+  ArrowRight, ArrowUpRight, CloudRain, Radio, Users,
+  MapPin, Siren, BookOpen, Activity, Flame, Waves,
+  Mountain, Wind, HeartHandshake, Building2, Phone,
+  Mail, Clock, Facebook, Linkedin, ExternalLink
+} from "lucide-react";
+import "./HomePage.css";
+
+const features = [
+  {
+    image: "https://images.unsplash.com/photo-1547683905-f686c993aae5?w=700&q=85",
+    title: "Disaster Awareness",
+    text: "Understand risks and stay prepared."
+  },
+  {
+    image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=700&q=85",
+    title: "Community Response",
+    text: "Stronger communities through coordination."
+  },
+  {
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=85",
+    title: "Connected Communication",
+    text: "Explore communication beyond networks."
+  }
+];
+
+const categories = [
+  { icon: CloudRain, title: "Floods", text: "Flood awareness and preparedness." },
+  { icon: Activity, title: "Earthquakes", text: "Earthquake safety and response." },
+  { icon: Flame, title: "Fire & Rescue", text: "Fire safety and emergency readiness." },
+  { icon: Mountain, title: "Landslides", text: "Landslide risk and safety information." }
+];
+
+const services = [
+  { icon: Siren, title: "Emergency SOS", text: "Request emergency assistance.", color: "coral" },
+  { icon: CloudRain, title: "Disaster Information", text: "Understand different disaster risks.", color: "green" },
+  { icon: MapPin, title: "Find Safe Locations", text: "Explore shelters and assistance points.", color: "gold" },
+  { icon: BookOpen, title: "Safety Guidelines", text: "Learn what to do during emergencies.", color: "blue" },
+  { icon: Radio, title: "Mesh Communication", text: "Discover offline communication.", color: "purple" },
+  { icon: Users, title: "Community Support", text: "Coordinate local assistance.", color: "coral" }
+];
+
+const updates = [
+  {
+    tag: "PREPAREDNESS",
+    title: "Why disaster preparedness matters",
+    text: "Simple steps and awareness can help communities respond more effectively.",
+    image: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600&q=80"
+  },
+  {
+    tag: "TECHNOLOGY",
+    title: "Communication beyond networks",
+    text: "Discover how decentralized communication can support emergency coordination.",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80"
+  },
+  {
+    tag: "COMMUNITY",
+    title: "People at the heart of response",
+    text: "Community participation is an important part of disaster resilience.",
+    image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&q=80"
+  }
+];
+
+export default function HomePage({ onOpenDashboard }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState(null);
+  const [search, setSearch] = useState("");
+  const [language, setLanguage] = useState("English");
+
+  const filteredServices = services.filter((service) =>
+    service.title.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <div className="portal">
+
+      {/* OFFICIAL INFORMATION BAR */}
+      <div className="portal-topbar">
+        <div className="portal-top-inner">
+          <span>
+            <span className="online-dot" />
+            RESQNET DISASTER COMMUNICATION NETWORK
+          </span>
+          <div className="topbar-links">
+            <a href="#about">About RESQNET</a>
+            <a href="#resources">Resources</a>
+            <a href="#contact">Contact</a>
+            <span>English | Hindi</span>
+          </div>
+        </div>
+      </div>
+
+      {/* NAVIGATION */}
+      <header className="portal-header">
+        <a href="#home" className="portal-logo">
+          <div className="portal-logo-icon">
+            <ShieldCheck size={29} />
+          </div>
+          <div>
+            <strong>RESQNET<span>.</span></strong>
+            <small>DISASTER COMMUNICATION NETWORK</small>
+          </div>
+        </a>
+
+        <button
+          className="portal-menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+
+        <nav className={menuOpen ? "portal-nav active" : "portal-nav"}>
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#about" onClick={closeMenu}>About Us</a>
+          <a href="#categories" onClick={closeMenu}>Disasters</a>
+          <a href="#services" onClick={closeMenu}>Services</a>
+          <a href="#updates" onClick={closeMenu}>Resources</a>
+
+          <button
+            className="portal-language"
+            onClick={() => setLanguage(language === "English" ? "Hindi" : "English")}
+          >
+            <Globe size={15} />
+            {language === "English" ? "EN" : "HI"}
+            <ChevronDown size={12} />
+          </button>
+
+          <button className="portal-report" onClick={() => setSelectedService("Emergency SOS")}>
+            Report Emergency <ArrowUpRight size={15} />
+          </button>
+
+          <button className="portal-dashboard" onClick={onOpenDashboard}>
+            Command Centre
+          </button>
+        </nav>
+      </header>
+
+      <main>
+
+        {/* FULL WIDTH HERO */}
+        <section className="portal-hero" id="home">
+          <img
+            className="portal-hero-image"
+            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=2000&q=90"
+            alt="City skyline"
+            fetchPriority="high"
+          />
+          <div className="portal-hero-overlay" />
+
+          <div className="portal-hero-content">
+            <span className="portal-eyebrow">
+              INTELLIGENT DISASTER COMMUNICATION
+            </span>
+
+            <h1>Prepared Together.<br />Connected Always.</h1>
+
+            <p>
+              Bringing disaster awareness, emergency communication
+              and community resilience together for a safer tomorrow.
+            </p>
+
+            <div className="portal-hero-actions">
+              <a href="#about" className="portal-primary-btn">
+                Discover RESQNET <ArrowRight size={16} />
+              </a>
+              <button
+                className="portal-outline-btn"
+                onClick={() => setSelectedService("Emergency SOS")}
+              >
+                <Siren size={16} /> Emergency Assistance
+              </button>
+            </div>
+          </div>
+
+          <div className="portal-hero-bottom">
+            <span>01 — DISASTER AWARENESS</span>
+            <span>TECHNOLOGY FOR COMMUNITY RESILIENCE</span>
+          </div>
+        </section>
+
+        {/* THREE FEATURED CARDS */}
+        <section className="portal-features">
+          {features.map((feature, index) => (
+            <article className="portal-feature" key={feature.title}>
+              <img src={feature.image} alt={feature.title} loading="lazy" />
+              <div className="portal-feature-shade" />
+              <div className="portal-feature-content">
+                <span>0{index + 1}</span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {/* DARK GREEN CATEGORY SECTION */}
+        <section className="portal-category-section" id="categories">
+          <div className="portal-section-center">
+            <span className="portal-section-label">KNOW YOUR RISKS</span>
+            <h2>Together, We Build Resilient Communities</h2>
+            <p>
+              Understand different hazards and discover how
+              preparedness can make a difference.
+            </p>
+          </div>
+
+          <div className="portal-category-grid">
+            {categories.map((category, index) => {
+              const Icon = category.icon;
+              return (
+                <button
+                  className="portal-category-card"
+                  key={category.title}
+                  onClick={() => setSelectedService(category.title)}
+                >
+                  <span className="category-number">0{index + 1}</span>
+                  <Icon size={28} strokeWidth={1.5} />
+                  <h3>{category.title}</h3>
+                  <p>{category.text}</p>
+                  <span className="category-read">READ MORE <ArrowRight size={13} /></span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ONLINE SERVICES */}
+        <section className="portal-services" id="services">
+          <div className="portal-section-heading">
+            <div>
+              <span className="portal-section-label">HOW WE CAN HELP</span>
+              <h2>Explore Online Services</h2>
+              <p>Access essential disaster communication and public safety resources.</p>
+            </div>
+
+            <div className="portal-search">
+              <Search size={16} />
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search services..."
+                aria-label="Search services"
+              />
+              {search && (
+                <button onClick={() => setSearch("")} aria-label="Clear search">
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="portal-service-grid">
+            {filteredServices.map((service) => {
+              const Icon = service.icon;
+              return (
+                <button
+                  key={service.title}
+                  className="portal-service-item"
+                  onClick={() => setSelectedService(service.title)}
+                >
+                  <span className={`portal-service-icon ${service.color}`}>
+                    <Icon size={25} strokeWidth={1.6} />
+                  </span>
+                  <strong>{service.title}</strong>
+                  <small>{service.text}</small>
+                </button>
+              );
+            })}
+          </div>
+
+          {filteredServices.length === 0 && (
+            <p className="portal-no-results">No matching services found.</p>
+          )}
+        </section>
+
+        {/* ABOUT */}
+        <section className="portal-about" id="about">
+          <div className="portal-about-image">
+            <img
+              src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1000&q=85"
+              alt="People working together"
+              loading="lazy"
+            />
+            <div className="portal-image-caption">
+              <HeartHandshake size={20} />
+              <span>Communities first. Always.</span>
+            </div>
+          </div>
+
+          <div className="portal-about-copy">
+            <span className="portal-section-label">ABOUT RESQNET</span>
+            <h2>Technology with a purpose. Communication without boundaries.</h2>
+            <p>
+              RESQNET is an intelligent disaster communication initiative
+              exploring how technology can help people stay informed,
+              connected and coordinated during emergencies.
+            </p>
+            <p>
+              By bringing together disaster awareness, AI-assisted
+              intelligence and offline-first communication concepts,
+              RESQNET aims to explore more resilient ways of supporting
+              communities.
+            </p>
+
+            <div className="portal-about-points">
+              <span><ShieldCheck size={17} /> Preparedness and awareness</span>
+              <span><Radio size={17} /> Resilient communication</span>
+              <span><Users size={17} /> Community coordination</span>
+            </div>
+
+            <button
+              className="portal-dark-btn"
+              onClick={() => onOpenDashboard?.()}
+            >
+              Explore Command Centre <ArrowRight size={15} />
+            </button>
+          </div>
+        </section>
+
+        {/* HIGHLIGHT BANNER */}
+        <section className="portal-highlight" id="offline">
+          <div className="portal-highlight-copy">
+            <span>THE FUTURE OF EMERGENCY COMMUNICATION</span>
+            <h2>When networks fail,<br />communication should not.</h2>
+            <p>
+              Discover RESQNET's offline-first communication vision
+              and the possibilities of decentralized connectivity.
+            </p>
+            <button
+              onClick={() => setSelectedService("Mesh Communication")}
+            >
+              Discover the innovation <ArrowRight size={15} />
+            </button>
+          </div>
+
+          <div className="portal-highlight-image">
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=85"
+              alt="Digital communication"
+              loading="lazy"
+            />
+          </div>
+        </section>
+
+        {/* LATEST INFORMATION */}
+        <section className="portal-updates" id="updates">
+          <div className="portal-section-center">
+            <span className="portal-section-label">INFORMATION & AWARENESS</span>
+            <h2>Stay Informed. Stay Prepared.</h2>
+            <p>Explore useful resources and learn more about disaster resilience.</p>
+          </div>
+
+          <div className="portal-update-grid">
+            {updates.map((update) => (
+              <article className="portal-update-card" key={update.title}>
+                <div className="portal-update-image">
+                  <img src={update.image} alt={update.title} loading="lazy" />
+                </div>
+                <div className="portal-update-copy">
+                  <span>{update.tag}</span>
+                  <h3>{update.title}</h3>
+                  <p>{update.text}</p>
+                  <button onClick={() => setSelectedService(update.title)}>
+                    Read More <ArrowRight size={14} />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* RESOURCE DIRECTORY */}
+        <section className="portal-resources" id="resources">
+          <div>
+            <span className="portal-section-label">QUICK ACCESS</span>
+            <h2>Useful Resources</h2>
+            <p>
+              Explore essential resources for emergency awareness
+              and preparedness.
+            </p>
+          </div>
+
+          <div className="portal-resource-links">
+            <a href="https://www.ndma.gov.in/" target="_blank" rel="noreferrer">
+              <Building2 size={17} /> National Disaster Management Authority <ExternalLink size={13} />
+            </a>
+            <a href="https://ndrf.gov.in/" target="_blank" rel="noreferrer">
+              <ShieldCheck size={17} /> National Disaster Response Force <ExternalLink size={13} />
+            </a>
+            <a href="https://mausam.imd.gov.in/" target="_blank" rel="noreferrer">
+              <CloudRain size={17} /> India Meteorological Department <ExternalLink size={13} />
+            </a>
+            <a href="https://www.india.gov.in/" target="_blank" rel="noreferrer">
+              <Globe size={17} /> National Portal of India <ExternalLink size={13} />
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      {/* FOOTER */}
+      <footer className="portal-footer" id="contact">
+        <div className="portal-footer-main">
+          <div className="portal-footer-brand">
+            <div className="portal-footer-logo">
+              <ShieldCheck size={30} />
+            </div>
+            <h2>RESQNET<span>.</span></h2>
+            <p>
+              Intelligent Disaster Communication Network.
+              Technology that connects communities and supports resilience.
+            </p>
+          </div>
+
+          <div className="portal-footer-column">
+            <h3>QUICK LINKS</h3>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#categories">Disaster Information</a>
+          </div>
+
+          <div className="portal-footer-column">
+            <h3>RESOURCES</h3>
+            <a href="#updates">Preparedness</a>
+            <a href="#offline">Our Innovation</a>
+            <a href="#resources">Useful Links</a>
+            <button onClick={onOpenDashboard}>Command Centre</button>
+          </div>
+
+          <div className="portal-footer-column">
+            <h3>CONTACT & INFORMATION</h3>
+            <span><Mail size={15} /> RESQNET Research Initiative</span>
+            <span><Clock size={15} /> Demonstration Platform</span>
+            <span><Globe size={15} /> India</span>
+            <div className="portal-socials">
+              <a href="https://www.linkedin.com/" aria-label="LinkedIn"><Linkedin size={17}/></a>
+              <a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={17}/></a>
+              <a href="https://www.facebook.com/" aria-label="Facebook"><Facebook size={17}/></a>
+            </div>
+          </div>
+        </div>
+
+        <div className="portal-footer-bottom">
+          <span>© 2026 RESQNET. All Rights Reserved.</span>
+          <span>Research prototype · Not an official emergency authority</span>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </footer>
+
+      {/* INFORMATION MODAL */}
+      {selectedService && (
+        <div
+          className="portal-modal-overlay"
+          onClick={() => setSelectedService(null)}
+        >
+          <div
+            className="portal-modal"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="portal-modal-close"
+              onClick={() => setSelectedService(null)}
+              aria-label="Close"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="portal-modal-icon">
+              <ShieldCheck size={30} />
+            </div>
+
+            <span className="portal-section-label">RESQNET INFORMATION</span>
+            <h2>{typeof selectedService === "string" ? selectedService : selectedService}</h2>
+
+            <p>
+              Explore this RESQNET demonstration module for information
+              about emergency preparedness, disaster communication and
+              community resilience.
+            </p>
+
+            {selectedService === "Emergency SOS" && (
+              <div className="portal-modal-warning">
+                This is a research prototype. This demonstration does
+                not transmit emergency alerts or contact responders.
+                For an actual emergency in India, call 112.
+              </div>
+            )}
+
+            <button
+              className="portal-dark-btn"
+              onClick={() => setSelectedService(null)}
+            >
+              Close <ArrowRight size={15} />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

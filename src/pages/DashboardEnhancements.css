@@ -1,0 +1,597 @@
+
+/* RESQNET — Editorial Command Centre */
+
+:root {
+  --resq-teal: #103f38;
+  --resq-coral: #df7956;
+  --resq-cream: #f6f2e8;
+  --resq-paper: #fffdf8;
+  --resq-gold: #d7b66d;
+  --resq-ink: #253a32;
+  --resq-muted: #697970;
+  --resq-line: #e9e4d9;
+}
+
+.app-shell {
+  background: var(--resq-cream) !important;
+  color: var(--resq-ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+.main-content {
+  padding: 32px 38px !important;
+}
+
+.topbar {
+  padding: 8px 0 23px;
+  border-bottom: 1px solid var(--resq-line);
+}
+
+.topbar h1 {
+  color: var(--resq-teal) !important;
+  font-size: 36px !important;
+  font-weight: 700 !important;
+  letter-spacing: -1.3px;
+}
+
+.page-description {
+  color: #64756b !important;
+  font-size: 13px !important;
+}
+
+.eyebrow {
+  color: var(--resq-coral) !important;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+/* Sidebar */
+
+.sidebar {
+  background: var(--resq-teal) !important;
+  border: none !important;
+  box-shadow: 5px 0 25px #103f3810;
+}
+
+.nav-item {
+  font-size: 12px !important;
+  padding: 13px 12px !important;
+  border-radius: 9px !important;
+}
+
+.nav-item.active {
+  background: #ffffff18 !important;
+  border-color: #ffffff22 !important;
+}
+
+.nav-item.active svg {
+  color: #f3a181 !important;
+}
+
+/* Overview hero */
+
+.overview-banner {
+  min-height: 225px;
+  padding: 34px !important;
+  border-radius: 15px !important;
+  background:
+    linear-gradient(90deg, #103f38f5 0%, #103f38d9 55%, #103f3870 100%),
+    url("https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1600&q=85")
+    center 45% / cover no-repeat !important;
+  box-shadow: 0 10px 30px #103f381c;
+}
+
+.overview-banner h2 {
+  max-width: 550px;
+  color: white !important;
+  font-size: 32px !important;
+  line-height: 1.25;
+}
+
+.overview-banner p {
+  max-width: 570px;
+  color: #e0e9e3 !important;
+  font-size: 13px !important;
+  line-height: 1.8;
+}
+
+.banner-eyebrow {
+  color: #ffb18f !important;
+  font-size: 10px !important;
+}
+
+.banner-symbol {
+  color: #f5a17e !important;
+  background: #ffffff19 !important;
+  border: 1px solid #ffffff30 !important;
+  backdrop-filter: blur(8px);
+}
+
+/* KPI cards */
+
+.stats-grid {
+  gap: 15px !important;
+}
+
+.stat-card {
+  padding: 20px !important;
+  background: var(--resq-paper) !important;
+  border: 1px solid var(--resq-line) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 4px 15px #103f3808 !important;
+  transition: .25s ease !important;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #103f3816 !important;
+}
+
+.stat-card-heading {
+  color: #455c50 !important;
+  font-size: 12px !important;
+}
+
+.stat-card-value {
+  color: var(--resq-teal) !important;
+  font-size: 34px !important;
+  font-weight: 800 !important;
+}
+
+.stat-card-subtitle {
+  color: #718077 !important;
+  font-size: 10px !important;
+}
+
+.stat-icon {
+  width: 43px !important;
+  height: 43px !important;
+  border-radius: 12px !important;
+}
+
+/* Main content cards */
+
+.panel {
+  background: var(--resq-paper) !important;
+  border: 1px solid var(--resq-line) !important;
+  border-radius: 14px !important;
+  padding: 23px !important;
+  box-shadow: 0 4px 16px #103f3808 !important;
+  transition: box-shadow .25s ease;
+}
+
+.panel:hover {
+  box-shadow: 0 10px 25px #103f3810 !important;
+}
+
+.section-heading h2 {
+  color: var(--resq-teal) !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+}
+
+.section-heading p {
+  color: var(--resq-muted) !important;
+  font-size: 11px !important;
+}
+
+/* Status pills */
+
+.status-tag {
+  border-radius: 30px !important;
+  padding: 6px 10px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+/* Incident rows */
+
+.incident-row,
+.sos-row,
+.activity-row {
+  border-top: 1px solid var(--resq-line) !important;
+  padding: 15px 5px !important;
+  transition: .2s ease;
+}
+
+.incident-row:hover,
+.sos-row:hover,
+.activity-row:hover {
+  background: #f9f5eb;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  border-radius: 8px;
+}
+
+.incident-info strong,
+.sos-row strong,
+.activity-row strong {
+  color: #263d33 !important;
+  font-size: 12px !important;
+}
+
+.incident-info span,
+.sos-row span {
+  color: #53685c !important;
+  font-size: 11px !important;
+}
+
+.incident-info small,
+.activity-row small {
+  color: #78867c !important;
+  font-size: 10px !important;
+}
+
+/* Network visual */
+
+.network-visual {
+  background:
+    radial-gradient(circle, #e7eee5 0, transparent 70%);
+  border-radius: 12px;
+}
+
+.network-center {
+  background: var(--resq-teal) !important;
+  box-shadow: 0 0 0 9px #103f3810;
+}
+
+/* Risk indicators */
+
+.risk-track {
+  height: 9px !important;
+  background: #eee9dd !important;
+  border-radius: 20px !important;
+}
+
+.risk-fill {
+  border-radius: 20px !important;
+  transition: width .6s ease;
+}
+
+.risk-label strong {
+  color: var(--resq-ink) !important;
+  font-size: 12px !important;
+}
+
+.risk-score {
+  color: var(--resq-teal) !important;
+  font-size: 12px !important;
+}
+
+/* Buttons */
+
+.panel-action,
+.primary-action {
+  color: white !important;
+  background: var(--resq-coral) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 12px 15px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.panel-action:hover,
+.primary-action:hover {
+  background: var(--resq-teal) !important;
+  transform: translateY(-2px);
+}
+
+.secondary-action {
+  color: var(--resq-teal) !important;
+  background: #f2f0e8 !important;
+  border: 1px solid var(--resq-line) !important;
+  border-radius: 8px !important;
+  padding: 11px 14px !important;
+}
+
+.text-button {
+  color: var(--resq-coral) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+}
+
+/* Tables */
+
+.table-toolbar select,
+.section-heading select,
+.search-field {
+  background: white !important;
+  border: 1px solid var(--resq-line) !important;
+  border-radius: 8px !important;
+}
+
+.search-field:focus-within {
+  border-color: var(--resq-coral) !important;
+  box-shadow: 0 0 0 3px #df795619;
+}
+
+.search-field input {
+  color: var(--resq-ink) !important;
+  font-size: 12px !important;
+}
+
+.data-table th {
+  color: #465b50 !important;
+  background: #f4f0e6 !important;
+  font-size: 10px !important;
+  padding: 14px !important;
+}
+
+.data-table td {
+  color: #40564b !important;
+  font-size: 11px !important;
+  padding: 15px 14px !important;
+}
+
+.data-table tbody tr:hover {
+  background: #f8f4e9;
+}
+
+/* Map */
+
+.schematic-map {
+  background-color: #e8eee2 !important;
+  border-radius: 12px !important;
+}
+
+.map-marker {
+  transition: transform .2s ease;
+}
+
+.map-marker:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.map-marker small {
+  background: #fffdf8 !important;
+  color: var(--resq-teal) !important;
+  font-size: 10px !important;
+}
+
+/* Response team cards */
+
+.team-card {
+  background: #fffdf8 !important;
+  border: 1px solid var(--resq-line) !important;
+  border-radius: 12px !important;
+  transition: .25s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #103f3814;
+}
+
+.team-card h3 {
+  color: var(--resq-teal) !important;
+  font-size: 15px !important;
+}
+
+.team-card p,
+.team-meta span {
+  color: #617368 !important;
+  font-size: 11px !important;
+}
+
+/* Alerts */
+
+.notice-banner {
+  border-radius: 10px !important;
+  padding: 16px 18px !important;
+}
+
+.demo-disclaimer {
+  color: #715e3e !important;
+  background: #f5edda !important;
+  border-color: #eadfc5 !important;
+  font-size: 11px !important;
+}
+
+/* Footer */
+
+.dashboard-footer {
+  color: #69796f !important;
+  border-top: 1px solid var(--resq-line);
+  padding-top: 25px !important;
+  font-size: 9px !important;
+}
+
+/* Responsive */
+
+@media (max-width: 1150px) {
+  .main-content {
+    padding: 25px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .main-content {
+    padding: 18px 13px !important;
+  }
+
+  .topbar h1 {
+    font-size: 27px !important;
+  }
+
+  .overview-banner {
+    padding: 22px !important;
+  }
+
+  .overview-banner h2 {
+    font-size: 25px !important;
+  }
+
+  .panel {
+    padding: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* ==================================
+   RESQNET — TYPOGRAPHY UPGRADE
+================================== */
+
+/* Main headings */
+.topbar h1 {
+  font-size: 40px !important;
+  font-weight: 800 !important;
+  letter-spacing: -1.5px !important;
+}
+
+.page-description {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.8 !important;
+}
+
+/* Overview hero */
+.overview-banner h2 {
+  font-size: 36px !important;
+  font-weight: 800 !important;
+  letter-spacing: -1px !important;
+}
+
+.overview-banner p {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+/* Section headings */
+.section-heading h2 {
+  font-size: 19px !important;
+  font-weight: 800 !important;
+}
+
+.section-heading p {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+/* KPI cards */
+.stat-card-heading {
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+
+.stat-card-value {
+  font-size: 39px !important;
+  font-weight: 850 !important;
+  letter-spacing: -1.5px !important;
+}
+
+.stat-card-subtitle {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Incident and SOS content */
+.incident-info strong,
+.sos-row strong,
+.request-details strong,
+.activity-row strong {
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+
+.incident-info span,
+.sos-row span,
+.request-details span {
+  font-size: 11px !important;
+  font-weight: 550 !important;
+}
+
+.incident-info small,
+.activity-row small {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+/* Tables */
+.data-table th {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+.data-table td {
+  font-size: 12px !important;
+  font-weight: 550 !important;
+}
+
+/* Sidebar */
+.nav-item {
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+
+.nav-label {
+  font-size: 10px !important;
+  font-weight: 800 !important;
+}
+
+/* Status labels */
+.status-tag {
+  font-size: 10px !important;
+  font-weight: 800 !important;
+}
+
+/* Team cards */
+.team-card h3 {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+
+.team-card p {
+  font-size: 12px !important;
+  font-weight: 550 !important;
+}
+
+.team-meta span {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Buttons */
+.panel-action,
+.primary-action,
+.secondary-action,
+.request-actions button,
+.text-button {
+  font-size: 12px !important;
+  font-weight: 750 !important;
+}
+
+/* Disclaimer and notices */
+.demo-disclaimer,
+.notice-banner p {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Mobile readability */
+@media (max-width: 720px) {
+  .topbar h1 {
+    font-size: 30px !important;
+  }
+
+  .overview-banner h2 {
+    font-size: 27px !important;
+  }
+
+  .stat-card-value {
+    font-size: 32px !important;
+  }
+
+  .section-heading h2 {
+    font-size: 17px !important;
+  }
+}
